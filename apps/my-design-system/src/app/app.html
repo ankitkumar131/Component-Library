@@ -1,0 +1,90 @@
+<div class="button-showcase">
+  <h1>Button Component Showcase</h1>
+
+  <!-- Type Variants -->
+  <section class="section">
+    <h2>Type Variants</h2>
+    <div class="button-group">
+      <ui-button text="Primary Button" type="primary"></ui-button>
+      <ui-button text="Secondary Button" type="secondary"></ui-button>
+      <ui-button text="Danger Button" type="danger"></ui-button>
+      <ui-button text="Outline Button" type="outline"></ui-button>
+    </div>
+  </section>
+
+  <!-- Size Variants -->
+  <section class="section">
+    <h2>Size Variants</h2>
+    <div class="button-group">
+      <ui-button text="Small Button" size="sm"></ui-button>
+      <ui-button text="Medium Button" size="md"></ui-button>
+      <ui-button text="Large Button" size="lg"></ui-button>
+    </div>
+  </section>
+
+  <!-- Type + Size Combinations -->
+  <section class="section">
+    <h2>Type + Size Combinations</h2>
+    <div class="button-group">
+      <ui-button text="Primary Small" type="primary" size="sm"></ui-button>
+      <ui-button text="Secondary Medium" type="secondary" size="md"></ui-button>
+      <ui-button text="Danger Large" type="danger" size="lg"></ui-button>
+      <ui-button text="Outline Small" type="outline" size="sm"></ui-button>
+    </div>
+  </section>
+
+  <!-- Disabled State -->
+  <section class="section">
+    <h2>Disabled State</h2>
+    <div class="button-group">
+      <ui-button text="Disabled Primary" type="primary" [disabled]="true"></ui-button>
+      <ui-button text="Disabled Secondary" type="secondary" [disabled]="true"></ui-button>
+      <ui-button text="Disabled Danger" type="danger" [disabled]="true"></ui-button>
+      <ui-button text="Disabled Outline" type="outline" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Custom Colors -->
+  <section class="section">
+    <h2>Custom Colors</h2>
+    <div class="button-group">
+      <ui-button text="Purple Button" [customColor]="'#9b59b6'"></ui-button>
+      <ui-button text="Orange Button" [customColor]="'#ff5733'"></ui-button>
+      <ui-button text="Teal Button" [customColor]="'#1abc9c'"></ui-button>
+      <ui-button text="Pink Button" [customColor]="'#e91e63'"></ui-button>
+    </div>
+  </section>
+
+  <!-- All Variants Grid -->
+  <section class="section">
+    <h2>All Variants Grid</h2>
+    <div class="variants-grid">
+      <div class="variant-item">
+        <h3>Primary</h3>
+        <ui-button text="Primary" type="primary" size="sm"></ui-button>
+        <ui-button text="Primary" type="primary" size="md"></ui-button>
+        <ui-button text="Primary" type="primary" size="lg"></ui-button>
+      </div>
+      <div class="variant-item">
+        <h3>Secondary</h3>
+        <ui-button text="Secondary" type="secondary" size="sm"></ui-button>
+        <ui-button text="Secondary" type="secondary" size="md"></ui-button>
+        <ui-button text="Secondary" type="secondary" size="lg"></ui-button>
+      </div>
+      <div class="variant-item">
+        <h3>Danger</h3>
+        <ui-button text="Danger" type="danger" size="sm"></ui-button>
+        <ui-button text="Danger" type="danger" size="md"></ui-button>
+        <ui-button text="Danger" type="danger" size="lg"></ui-button>
+      </div>
+      <div class="variant-item">
+        <h3>Outline</h3>
+        <ui-button text="Outline" type="outline" size="sm"></ui-button>
+        <ui-button text="Outline" type="outline" size="md"></ui-button>
+        <ui-button text="Outline" type="outline" size="lg"></ui-button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<router-outlet></router-outlet>

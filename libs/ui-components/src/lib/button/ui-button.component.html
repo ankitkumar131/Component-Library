@@ -1,0 +1,8 @@
+<button
+  [disabled]="disabled"
+  [ngClass]="['ui-btn', 'ui-btn--' + type, 'ui-btn--' + size]"
+  [style.--ui-custom-color]="customColor"
+  [class.ui-btn--custom]="!!customColor">
+  {{ text }}
+</button>
+

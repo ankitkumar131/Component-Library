@@ -1,0 +1,120 @@
+// Base button styles
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+
+  // Focus styles for accessibility
+  &:focus-visible {
+    outline: 2px solid var(--ui-primary, #007bff);
+    outline-offset: 2px;
+  }
+
+  // Disabled state
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // Size variants
+  &.ui-btn--sm {
+    padding: 6px 12px;
+    font-size: 14px;
+    min-height: 32px;
+  }
+
+  &.ui-btn--md {
+    padding: 10px 20px;
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  &.ui-btn--lg {
+    padding: 14px 28px;
+    font-size: 18px;
+    min-height: 48px;
+  }
+
+  // Type variants
+  &.ui-btn--primary {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-primary-hover, #0056b3);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-primary-active, #004085);
+    }
+  }
+
+  &.ui-btn--secondary {
+    background-color: var(--ui-secondary, #6c757d);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-secondary-hover, #5a6268);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-secondary-active, #484f54);
+    }
+  }
+
+  &.ui-btn--danger {
+    background-color: var(--ui-danger, #dc3545);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-danger-hover, #c82333);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-danger-active, #bd2130);
+    }
+  }
+
+  &.ui-btn--outline {
+    background-color: transparent;
+    color: var(--ui-primary, #007bff);
+    border: 2px solid var(--ui-primary, #007bff);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-primary, #007bff);
+      color: #ffffff;
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-primary-active, #004085);
+      border-color: var(--ui-primary-active, #004085);
+      color: #ffffff;
+    }
+  }
+
+  // Custom color variant
+  &.ui-btn--custom {
+    background-color: var(--ui-custom-color);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      filter: brightness(0.9);
+    }
+
+    &:active:not(:disabled) {
+      filter: brightness(0.8);
+    }
+  }
+}
+
