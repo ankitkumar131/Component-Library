@@ -1,8 +1,10 @@
 <button
   [disabled]="disabled"
-  [ngClass]="['ui-btn', 'ui-btn--' + type, 'ui-btn--' + size]"
+  [ngClass]="getButtonClasses()"
   [style.--ui-custom-color]="customColor"
-  [class.ui-btn--custom]="!!customColor">
-  {{ text }}
+  [attr.aria-label]="type === 'icon' || type === 'fab' || type === 'mini-fab' ? (text || icon || 'Button') : null">
+  <span *ngIf="icon && (iconPosition === 'left' || !shouldShowText())" class="ui-btn__icon" [innerHTML]="getIconContent()"></span>
+  <span *ngIf="shouldShowText()" class="ui-btn__text">{{ text }}</span>
+  <span *ngIf="icon && iconPosition === 'right' && shouldShowText()" class="ui-btn__icon ui-btn__icon--right" [innerHTML]="getIconContent()"></span>
 </button>
 
