@@ -3,6 +3,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   border: none;
   border-radius: 4px;
   font-family: inherit;
@@ -13,6 +14,39 @@
   text-decoration: none;
   user-select: none;
   white-space: nowrap;
+  position: relative;
+  box-sizing: border-box;
+
+  // Icon styles
+  .ui-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    line-height: 0;
+    color: inherit;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      display: block;
+      vertical-align: middle;
+      pointer-events: none;
+    }
+
+    &--right {
+      order: 2;
+    }
+  }
+
+  .ui-btn__text {
+    display: inline-block;
+  }
 
   // Focus styles for accessibility
   &:focus-visible {
@@ -32,31 +66,86 @@
     padding: 6px 12px;
     font-size: 14px;
     min-height: 32px;
+    gap: 6px;
+
+    .ui-btn__icon {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &.ui-btn--md {
     padding: 10px 20px;
     font-size: 16px;
     min-height: 40px;
+    gap: 8px;
+
+    .ui-btn__icon {
+      width: 18px;
+      height: 18px;
+    }
   }
 
   &.ui-btn--lg {
     padding: 14px 28px;
     font-size: 18px;
     min-height: 48px;
+    gap: 10px;
+
+    .ui-btn__icon {
+      width: 20px;
+      height: 20px;
+    }
   }
 
-  // Type variants
+  // Icon-only buttons
+  &.ui-btn--icon-only {
+    padding: 8px;
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    &.ui-btn--sm {
+      min-width: 32px;
+      width: 32px;
+      height: 32px;
+      padding: 6px;
+    }
+
+    &.ui-btn--lg {
+      min-width: 48px;
+      width: 48px;
+      height: 48px;
+      padding: 10px;
+    }
+
+    .ui-btn__icon {
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      
+      svg {
+        stroke-width: 2.5;
+      }
+    }
+  }
+
+  // Type variants - Legacy (keeping for backward compatibility)
   &.ui-btn--primary {
     background-color: var(--ui-primary, #007bff);
     color: #ffffff;
 
     &:hover:not(:disabled) {
       background-color: var(--ui-primary-hover, #0056b3);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
     }
 
     &:active:not(:disabled) {
       background-color: var(--ui-primary-active, #004085);
+      transform: translateY(0);
+      box-shadow: 0 1px 2px rgba(0, 123, 255, 0.2);
     }
   }
 
@@ -103,6 +192,181 @@
     }
   }
 
+  // Filled button (same as primary, but more semantic)
+  &.ui-btn--filled {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-primary-hover, #0056b3);
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-primary-active, #004085);
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+    }
+  }
+
+  // Elevated button
+  &.ui-btn--elevated {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+
+    &:hover:not(:disabled) {
+      background-color: var(--ui-primary-hover, #0056b3);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), 0 2px 4px rgba(0, 0, 0, 0.15);
+      transform: translateY(-1px);
+    }
+
+    &:active:not(:disabled) {
+      background-color: var(--ui-primary-active, #004085);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      transform: translateY(0);
+    }
+  }
+
+  // Outlined button (same as outline, but more semantic)
+  &.ui-btn--outlined {
+    background-color: transparent;
+    color: var(--ui-primary, #007bff);
+    border: 1px solid var(--ui-primary, #007bff);
+
+    &:hover:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.1);
+      border-color: var(--ui-primary-hover, #0056b3);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+    }
+
+    &:active:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.2);
+      transform: translateY(0);
+      box-shadow: none;
+    }
+  }
+
+  // Tonal button
+  &.ui-btn--tonal {
+    background-color: rgba(0, 123, 255, 0.12);
+    color: var(--ui-primary, #007bff);
+    border: none;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.24);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+    }
+
+    &:active:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.3);
+      transform: translateY(0);
+      box-shadow: none;
+    }
+  }
+
+  // Icon button
+  &.ui-btn--icon {
+    background-color: transparent;
+    color: var(--ui-primary, #007bff);
+    border: none;
+    border-radius: 50%;
+
+    &:hover:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.12);
+      transform: scale(1.05);
+    }
+
+    &:active:not(:disabled) {
+      background-color: rgba(0, 123, 255, 0.2);
+      transform: scale(0.95);
+    }
+  }
+
+  // Floating Action Button (FAB)
+  &.ui-btn--fab {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 56px;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    position: relative;
+
+    .ui-btn__icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(0);
+    }
+  }
+
+  // Mini FAB
+  &.ui-btn--mini-fab {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+    min-width: 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    .ui-btn__icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(0);
+    }
+  }
+
+  // Extended FAB
+  &.ui-btn--extended-fab {
+    background-color: var(--ui-primary, #007bff);
+    color: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 12px 24px;
+    min-height: 56px;
+    height: auto;
+
+    .ui-btn__icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    &:active:not(:disabled) {
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transform: translateY(0);
+    }
+  }
+
   // Custom color variant
   &.ui-btn--custom {
     background-color: var(--ui-custom-color);
@@ -116,5 +380,120 @@
       filter: brightness(0.8);
     }
   }
-}
 
+  // Dark mode styles - Black background with white text
+  &.ui-btn--dark {
+    // Dark mode overrides for filled/elevated
+    &.ui-btn--filled,
+    &.ui-btn--elevated,
+    &.ui-btn--primary {
+      background-color: #1a1a1a;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background-color: #2d2d2d;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        transform: translateY(-1px);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #0d0d0d;
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    // Dark mode for outlined - dark background with white border
+    &.ui-btn--outlined,
+    &.ui-btn--outline {
+      background-color: #1a1a1a !important;
+      color: #ffffff !important;
+      border: 2px solid #ffffff !important;
+
+      &:hover:not(:disabled) {
+        background-color: #2d2d2d !important;
+        border-color: #ffffff !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(255, 255, 255, 0.2);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #0d0d0d !important;
+        transform: translateY(0);
+        box-shadow: none;
+      }
+    }
+
+    // Dark mode for tonal - dark background with white text
+    &.ui-btn--tonal {
+      background-color: #2d2d2d !important;
+      color: #ffffff !important;
+      border: none !important;
+
+      &:hover:not(:disabled) {
+        background-color: #3a3a3a !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #1a1a1a !important;
+        transform: translateY(0);
+        box-shadow: none;
+      }
+    }
+
+    // Dark mode for icon button - dark background with white icon
+    &.ui-btn--icon {
+      background-color: #1a1a1a !important;
+      color: #ffffff !important;
+
+      &:hover:not(:disabled) {
+        background-color: #2d2d2d !important;
+        transform: scale(1.05);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #0d0d0d !important;
+        transform: scale(0.95);
+      }
+    }
+
+    // Dark mode for FAB variants
+    &.ui-btn--fab,
+    &.ui-btn--mini-fab,
+    &.ui-btn--extended-fab {
+      background-color: #1a1a1a;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background-color: #2d2d2d;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5), 0 3px 6px rgba(0, 0, 0, 0.3);
+        transform: translateY(-2px);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #0d0d0d;
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    // Dark mode for danger
+    &.ui-btn--danger {
+      background-color: #8b0000;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background-color: #a00000;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(139, 0, 0, 0.4);
+      }
+
+      &:active:not(:disabled) {
+        background-color: #6b0000;
+        transform: translateY(0);
+      }
+    }
+  }
+}

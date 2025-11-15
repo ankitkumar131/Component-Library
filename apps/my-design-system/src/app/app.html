@@ -1,14 +1,119 @@
 <div class="button-showcase">
   <h1>Button Component Showcase</h1>
 
-  <!-- Type Variants -->
+  <!-- Text Buttons (with and without icons) -->
   <section class="section">
-    <h2>Type Variants</h2>
+    <h2>Text Buttons</h2>
     <div class="button-group">
-      <ui-button text="Primary Button" type="primary"></ui-button>
-      <ui-button text="Secondary Button" type="secondary"></ui-button>
-      <ui-button text="Danger Button" type="danger"></ui-button>
-      <ui-button text="Outline Button" type="outline"></ui-button>
+      <ui-button text="Text Button"></ui-button>
+      <ui-button text="With Icon" icon="add"></ui-button>
+      <ui-button text="Icon Right" icon="arrow-right" iconPosition="right"></ui-button>
+      <ui-button text="Disabled" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Filled Buttons -->
+  <section class="section">
+    <h2>Filled Buttons</h2>
+    <div class="button-group">
+      <ui-button text="Filled" type="filled"></ui-button>
+      <ui-button text="Filled with Icon" type="filled" icon="save"></ui-button>
+      <ui-button text="Filled Icon Right" type="filled" icon="arrow-right" iconPosition="right"></ui-button>
+      <ui-button text="Filled Disabled" type="filled" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Elevated Buttons -->
+  <section class="section">
+    <h2>Elevated Buttons</h2>
+    <div class="button-group">
+      <ui-button text="Elevated" type="elevated"></ui-button>
+      <ui-button text="Elevated Icon" type="elevated" icon="add"></ui-button>
+      <ui-button text="Elevated Icon Right" type="elevated" icon="arrow-right" iconPosition="right"></ui-button>
+      <ui-button text="Elevated Disabled" type="elevated" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Outlined Buttons -->
+  <section class="section">
+    <h2>Outlined Buttons</h2>
+    <div class="button-group">
+      <ui-button text="Outlined" type="outlined"></ui-button>
+      <ui-button text="Outlined Icon" type="outlined" icon="edit"></ui-button>
+      <ui-button text="Outlined Icon Right" type="outlined" icon="arrow-right" iconPosition="right"></ui-button>
+      <ui-button text="Outlined Disabled" type="outlined" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Tonal Buttons -->
+  <section class="section">
+    <h2>Tonal Buttons</h2>
+    <div class="button-group">
+      <ui-button text="Tonal" type="tonal"></ui-button>
+      <ui-button text="Tonal Icon" type="tonal" icon="favorite"></ui-button>
+      <ui-button text="Tonal Icon Right" type="tonal" icon="share" iconPosition="right"></ui-button>
+      <ui-button text="Tonal Disabled" type="tonal" [disabled]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Icon Buttons -->
+  <section class="section">
+    <h2>Icon Buttons</h2>
+    <div class="button-group">
+      <ui-button type="icon" icon="add" text="Add"></ui-button>
+      <ui-button type="icon" icon="edit" text="Edit"></ui-button>
+      <ui-button type="icon" icon="delete" text="Delete"></ui-button>
+      <ui-button type="icon" icon="favorite" text="Favorite"></ui-button>
+      <ui-button type="icon" icon="share" text="Share"></ui-button>
+      <ui-button type="icon" icon="search" text="Search"></ui-button>
+      <ui-button type="icon" icon="menu" text="Menu"></ui-button>
+      <ui-button type="icon" icon="close" text="Close"></ui-button>
+    </div>
+  </section>
+
+  <!-- Floating Action Buttons (FAB) -->
+  <section class="section">
+    <h2>Floating Action Buttons (FAB)</h2>
+    <div class="button-group">
+      <ui-button type="fab" icon="add" text="Add"></ui-button>
+      <ui-button type="fab" icon="edit" text="Edit"></ui-button>
+      <ui-button type="fab" icon="favorite" text="Favorite"></ui-button>
+      <ui-button type="fab" icon="share" text="Share"></ui-button>
+    </div>
+  </section>
+
+  <!-- Mini FAB -->
+  <section class="section">
+    <h2>Mini FAB</h2>
+    <div class="button-group">
+      <ui-button type="mini-fab" icon="add" text="Add"></ui-button>
+      <ui-button type="mini-fab" icon="edit" text="Edit"></ui-button>
+      <ui-button type="mini-fab" icon="delete" text="Delete"></ui-button>
+      <ui-button type="mini-fab" icon="favorite" text="Favorite"></ui-button>
+    </div>
+  </section>
+
+  <!-- Extended FAB -->
+  <section class="section">
+    <h2>Extended FAB</h2>
+    <div class="button-group">
+      <ui-button type="extended-fab" text="Extended FAB" icon="add"></ui-button>
+      <ui-button type="extended-fab" text="Create" icon="add"></ui-button>
+      <ui-button type="extended-fab" text="Share" icon="share"></ui-button>
+      <ui-button type="extended-fab" text="Save" icon="save"></ui-button>
+    </div>
+  </section>
+
+  <!-- Dark Mode -->
+  <section class="section dark-mode-section">
+    <h2>Dark Mode</h2>
+    <div class="button-group">
+      <ui-button text="Filled Dark" type="filled" [darkMode]="true"></ui-button>
+      <ui-button text="Elevated Dark" type="elevated" [darkMode]="true"></ui-button>
+      <ui-button text="Outlined Dark" type="outlined" [darkMode]="true"></ui-button>
+      <ui-button text="Tonal Dark" type="tonal" [darkMode]="true"></ui-button>
+      <ui-button type="icon" icon="add" text="Icon Dark" [darkMode]="true"></ui-button>
+      <ui-button type="fab" icon="add" text="FAB Dark" [darkMode]="true"></ui-button>
     </div>
   </section>
 
@@ -16,42 +121,11 @@
   <section class="section">
     <h2>Size Variants</h2>
     <div class="button-group">
-      <ui-button text="Small Button" size="sm"></ui-button>
-      <ui-button text="Medium Button" size="md"></ui-button>
-      <ui-button text="Large Button" size="lg"></ui-button>
-    </div>
-  </section>
-
-  <!-- Type + Size Combinations -->
-  <section class="section">
-    <h2>Type + Size Combinations</h2>
-    <div class="button-group">
-      <ui-button text="Primary Small" type="primary" size="sm"></ui-button>
-      <ui-button text="Secondary Medium" type="secondary" size="md"></ui-button>
-      <ui-button text="Danger Large" type="danger" size="lg"></ui-button>
-      <ui-button text="Outline Small" type="outline" size="sm"></ui-button>
-    </div>
-  </section>
-
-  <!-- Disabled State -->
-  <section class="section">
-    <h2>Disabled State</h2>
-    <div class="button-group">
-      <ui-button text="Disabled Primary" type="primary" [disabled]="true"></ui-button>
-      <ui-button text="Disabled Secondary" type="secondary" [disabled]="true"></ui-button>
-      <ui-button text="Disabled Danger" type="danger" [disabled]="true"></ui-button>
-      <ui-button text="Disabled Outline" type="outline" [disabled]="true"></ui-button>
-    </div>
-  </section>
-
-  <!-- Custom Colors -->
-  <section class="section">
-    <h2>Custom Colors</h2>
-    <div class="button-group">
-      <ui-button text="Purple Button" [customColor]="'#9b59b6'"></ui-button>
-      <ui-button text="Orange Button" [customColor]="'#ff5733'"></ui-button>
-      <ui-button text="Teal Button" [customColor]="'#1abc9c'"></ui-button>
-      <ui-button text="Pink Button" [customColor]="'#e91e63'"></ui-button>
+      <ui-button text="Small" size="sm"></ui-button>
+      <ui-button text="Medium" size="md"></ui-button>
+      <ui-button text="Large" size="lg"></ui-button>
+      <ui-button text="Small Icon" size="sm" icon="add"></ui-button>
+      <ui-button text="Large Icon" size="lg" icon="add"></ui-button>
     </div>
   </section>
 
@@ -60,28 +134,44 @@
     <h2>All Variants Grid</h2>
     <div class="variants-grid">
       <div class="variant-item">
-        <h3>Primary</h3>
-        <ui-button text="Primary" type="primary" size="sm"></ui-button>
-        <ui-button text="Primary" type="primary" size="md"></ui-button>
-        <ui-button text="Primary" type="primary" size="lg"></ui-button>
+        <h3>Filled</h3>
+        <ui-button text="Filled" type="filled" size="sm"></ui-button>
+        <ui-button text="Filled" type="filled" size="md"></ui-button>
+        <ui-button text="Filled" type="filled" size="lg"></ui-button>
+        <ui-button text="Filled Icon" type="filled" icon="add"></ui-button>
       </div>
       <div class="variant-item">
-        <h3>Secondary</h3>
-        <ui-button text="Secondary" type="secondary" size="sm"></ui-button>
-        <ui-button text="Secondary" type="secondary" size="md"></ui-button>
-        <ui-button text="Secondary" type="secondary" size="lg"></ui-button>
+        <h3>Elevated</h3>
+        <ui-button text="Elevated" type="elevated" size="sm"></ui-button>
+        <ui-button text="Elevated" type="elevated" size="md"></ui-button>
+        <ui-button text="Elevated" type="elevated" size="lg"></ui-button>
+        <ui-button text="Elevated Icon" type="elevated" icon="add"></ui-button>
       </div>
       <div class="variant-item">
-        <h3>Danger</h3>
-        <ui-button text="Danger" type="danger" size="sm"></ui-button>
-        <ui-button text="Danger" type="danger" size="md"></ui-button>
-        <ui-button text="Danger" type="danger" size="lg"></ui-button>
+        <h3>Outlined</h3>
+        <ui-button text="Outlined" type="outlined" size="sm"></ui-button>
+        <ui-button text="Outlined" type="outlined" size="md"></ui-button>
+        <ui-button text="Outlined" type="outlined" size="lg"></ui-button>
+        <ui-button text="Outlined Icon" type="outlined" icon="add"></ui-button>
       </div>
       <div class="variant-item">
-        <h3>Outline</h3>
-        <ui-button text="Outline" type="outline" size="sm"></ui-button>
-        <ui-button text="Outline" type="outline" size="md"></ui-button>
-        <ui-button text="Outline" type="outline" size="lg"></ui-button>
+        <h3>Tonal</h3>
+        <ui-button text="Tonal" type="tonal" size="sm"></ui-button>
+        <ui-button text="Tonal" type="tonal" size="md"></ui-button>
+        <ui-button text="Tonal" type="tonal" size="lg"></ui-button>
+        <ui-button text="Tonal Icon" type="tonal" icon="add"></ui-button>
+      </div>
+      <div class="variant-item">
+        <h3>Icon</h3>
+        <ui-button type="icon" icon="add" text="Add" size="sm"></ui-button>
+        <ui-button type="icon" icon="add" text="Add" size="md"></ui-button>
+        <ui-button type="icon" icon="add" text="Add" size="lg"></ui-button>
+      </div>
+      <div class="variant-item">
+        <h3>FAB</h3>
+        <ui-button type="fab" icon="add" text="Add"></ui-button>
+        <ui-button type="mini-fab" icon="add" text="Add"></ui-button>
+        <ui-button type="extended-fab" text="Extended FAB" icon="add"></ui-button>
       </div>
     </div>
   </section>
