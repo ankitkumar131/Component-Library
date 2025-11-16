@@ -1,0 +1,249 @@
+// Base badge styles
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  border-radius: var(--ui-radius, 9999px);
+  font-weight: 600;
+  white-space: nowrap;
+  box-sizing: border-box;
+  line-height: 1;
+
+  // Icon support
+  .ui-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: inherit;
+  }
+
+  // Size variants
+  &.ui-badge--sm {
+    padding: 2px 6px;
+    font-size: 10px;
+    min-height: 16px;
+    min-width: 16px;
+  }
+
+  &.ui-badge--md {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-height: 20px;
+    min-width: 20px;
+  }
+
+  &.ui-badge--lg {
+    padding: 6px 12px;
+    font-size: 14px;
+    min-height: 24px;
+    min-width: 24px;
+  }
+
+  // Solid variant
+  &.ui-badge--solid {
+    &.ui-badge--primary {
+      background: var(--ui-color-primary, #1e88e5);
+      color: var(--ui-on-color-primary, #ffffff);
+    }
+
+    &.ui-badge--secondary {
+      background: var(--ui-color-secondary, #6c757d);
+      color: var(--ui-on-color-secondary, #ffffff);
+    }
+
+    &.ui-badge--danger {
+      background: var(--ui-color-danger, #e53935);
+      color: var(--ui-on-color-danger, #ffffff);
+    }
+
+    &.ui-badge--success {
+      background: var(--ui-color-success, #43a047);
+      color: var(--ui-on-color-success, #ffffff);
+    }
+
+    &.ui-badge--warning {
+      background: var(--ui-color-warning, #fb8c00);
+      color: var(--ui-on-color-warning, #ffffff);
+    }
+  }
+
+  // Soft variant
+  &.ui-badge--soft {
+    &.ui-badge--primary {
+      background: rgba(var(--ui-color-primary-rgb, 30, 136, 229), 0.15);
+      color: var(--ui-color-primary, #1e88e5);
+    }
+
+    &.ui-badge--secondary {
+      background: rgba(var(--ui-color-secondary-rgb, 108, 117, 125), 0.15);
+      color: var(--ui-color-secondary, #6c757d);
+    }
+
+    &.ui-badge--danger {
+      background: rgba(var(--ui-color-danger-rgb, 229, 57, 53), 0.15);
+      color: var(--ui-color-danger, #e53935);
+    }
+
+    &.ui-badge--success {
+      background: rgba(var(--ui-color-success-rgb, 67, 160, 71), 0.15);
+      color: var(--ui-color-success, #43a047);
+    }
+
+    &.ui-badge--warning {
+      background: rgba(var(--ui-color-warning-rgb, 251, 140, 0), 0.15);
+      color: var(--ui-color-warning, #fb8c00);
+    }
+  }
+
+  // Outline variant
+  &.ui-badge--outline {
+    background: transparent;
+
+    &.ui-badge--primary {
+      border: 1px solid var(--ui-color-primary, #1e88e5);
+      color: var(--ui-color-primary, #1e88e5);
+    }
+
+    &.ui-badge--secondary {
+      border: 1px solid var(--ui-color-secondary, #6c757d);
+      color: var(--ui-color-secondary, #6c757d);
+    }
+
+    &.ui-badge--danger {
+      border: 1px solid var(--ui-color-danger, #e53935);
+      color: var(--ui-color-danger, #e53935);
+    }
+
+    &.ui-badge--success {
+      border: 1px solid var(--ui-color-success, #43a047);
+      color: var(--ui-color-success, #43a047);
+    }
+
+    &.ui-badge--warning {
+      border: 1px solid var(--ui-color-warning, #fb8c00);
+      color: var(--ui-color-warning, #fb8c00);
+    }
+  }
+
+  // Overlap positioning
+  &.ui-badge--overlap {
+    position: absolute;
+    z-index: 1;
+
+    &.ui-badge--top-right {
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
+    }
+
+    &.ui-badge--top-left {
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+    }
+
+    &.ui-badge--bottom-right {
+      bottom: 0;
+      right: 0;
+      transform: translate(50%, 50%);
+    }
+
+    &.ui-badge--bottom-left {
+      bottom: 0;
+      left: 0;
+      transform: translate(-50%, 50%);
+    }
+  }
+}
+
+// Dark mode support
+[data-theme="dark"] {
+  .ui-badge {
+    &.ui-badge--solid {
+      &.ui-badge--primary {
+        background: var(--ui-color-primary, #90caf9);
+        color: var(--ui-on-color-primary, #000000);
+      }
+
+      &.ui-badge--secondary {
+        background: var(--ui-color-secondary, #90a4ae);
+        color: var(--ui-on-color-secondary, #000000);
+      }
+
+      &.ui-badge--danger {
+        background: var(--ui-color-danger, #ef9a9a);
+        color: var(--ui-on-color-danger, #000000);
+      }
+
+      &.ui-badge--success {
+        background: var(--ui-color-success, #a5d6a7);
+        color: var(--ui-on-color-success, #000000);
+      }
+
+      &.ui-badge--warning {
+        background: var(--ui-color-warning, #ffcc80);
+        color: var(--ui-on-color-warning, #000000);
+      }
+    }
+
+    &.ui-badge--soft {
+      &.ui-badge--primary {
+        background: rgba(var(--ui-color-primary-rgb, 144, 202, 249), 0.15);
+        color: var(--ui-color-primary, #90caf9);
+      }
+
+      &.ui-badge--secondary {
+        background: rgba(var(--ui-color-secondary-rgb, 144, 164, 174), 0.15);
+        color: var(--ui-color-secondary, #90a4ae);
+      }
+
+      &.ui-badge--danger {
+        background: rgba(var(--ui-color-danger-rgb, 239, 154, 154), 0.15);
+        color: var(--ui-color-danger, #ef9a9a);
+      }
+
+      &.ui-badge--success {
+        background: rgba(var(--ui-color-success-rgb, 165, 214, 167), 0.15);
+        color: var(--ui-color-success, #a5d6a7);
+      }
+
+      &.ui-badge--warning {
+        background: rgba(var(--ui-color-warning-rgb, 255, 204, 128), 0.15);
+        color: var(--ui-color-warning, #ffcc80);
+      }
+    }
+
+    &.ui-badge--outline {
+      &.ui-badge--primary {
+        border-color: var(--ui-color-primary, #90caf9);
+        color: var(--ui-color-primary, #90caf9);
+      }
+
+      &.ui-badge--secondary {
+        border-color: var(--ui-color-secondary, #90a4ae);
+        color: var(--ui-color-secondary, #90a4ae);
+      }
+
+      &.ui-badge--danger {
+        border-color: var(--ui-color-danger, #ef9a9a);
+        color: var(--ui-color-danger, #ef9a9a);
+      }
+
+      &.ui-badge--success {
+        border-color: var(--ui-color-success, #a5d6a7);
+        color: var(--ui-color-success, #a5d6a7);
+      }
+
+      &.ui-badge--warning {
+        border-color: var(--ui-color-warning, #ffcc80);
+        color: var(--ui-color-warning, #ffcc80);
+      }
+    }
+  }
+}
+
+// Host element positioning when using directive
+.ui-badge-host {
+  position: relative;
+}

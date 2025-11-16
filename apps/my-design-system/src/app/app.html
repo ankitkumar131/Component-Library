@@ -85,6 +85,132 @@
       </div>
     </div>
   </section>
+
+  <!-- All Button Types -->
+  <section class="section">
+    <h2>All Button Types</h2>
+    <div class="button-group">
+      <ui-button text="Text" type="text"></ui-button>
+      <ui-button text="Filled" type="filled"></ui-button>
+      <ui-button text="Elevated" type="elevated"></ui-button>
+      <ui-button text="Outlined" type="outlined"></ui-button>
+      <ui-button text="Tonal" type="tonal"></ui-button>
+      <ui-button type="icon" icon="favorite" text="Icon"></ui-button>
+      <ui-button type="fab" icon="add" text="FAB"></ui-button>
+      <ui-button type="mini-fab" icon="add" text="Mini FAB"></ui-button>
+      <ui-button text="Extended FAB" type="extended-fab" icon="add"></ui-button>
+    </div>
+  </section>
+
+  <!-- Buttons with Icons -->
+  <section class="section">
+    <h2>Buttons with Icons</h2>
+    <div class="button-group">
+      <ui-button text="Add Item" type="filled" icon="add" [iconPosition]="'left'"></ui-button>
+      <ui-button text="Save" type="elevated" icon="save" [iconPosition]="'left'"></ui-button>
+      <ui-button text="Share" type="outlined" icon="share" [iconPosition]="'right'"></ui-button>
+      <ui-button text="Delete" type="tonal" icon="delete" [iconPosition]="'left'"></ui-button>
+      <ui-button text="Edit" type="text" icon="edit" [iconPosition]="'left'"></ui-button>
+    </div>
+  </section>
+
+  <!-- Dark Theme Buttons -->
+  <section class="section dark-theme-section">
+    <h2>Dark Theme Buttons</h2>
+    <div class="button-group">
+      <ui-button text="Text Dark" type="text" [darkMode]="true"></ui-button>
+      <ui-button text="Filled Dark" type="filled" [darkMode]="true"></ui-button>
+      <ui-button text="Elevated Dark" type="elevated" [darkMode]="true"></ui-button>
+      <ui-button text="Outlined Dark" type="outlined" [darkMode]="true"></ui-button>
+      <ui-button text="Tonal Dark" type="tonal" [darkMode]="true"></ui-button>
+      <ui-button type="icon" icon="favorite" text="Icon Dark" [darkMode]="true"></ui-button>
+      <ui-button type="fab" icon="add" text="FAB Dark" [darkMode]="true"></ui-button>
+      <ui-button type="mini-fab" icon="add" text="Mini FAB Dark" [darkMode]="true"></ui-button>
+      <ui-button text="Extended FAB Dark" type="extended-fab" icon="add" [darkMode]="true"></ui-button>
+    </div>
+  </section>
+
+  <!-- Dark Theme Buttons with Icons -->
+  <section class="section dark-theme-section">
+    <h2>Dark Theme Buttons with Icons</h2>
+    <div class="button-group">
+      <ui-button text="Add Item" type="filled" icon="add" [iconPosition]="'left'" [darkMode]="true"></ui-button>
+      <ui-button text="Save" type="elevated" icon="save" [iconPosition]="'left'" [darkMode]="true"></ui-button>
+      <ui-button text="Share" type="outlined" icon="share" [iconPosition]="'right'" [darkMode]="true"></ui-button>
+      <ui-button text="Delete" type="tonal" icon="delete" [iconPosition]="'left'" [darkMode]="true"></ui-button>
+      <ui-button text="Edit" type="text" icon="edit" [iconPosition]="'left'" [darkMode]="true"></ui-button>
+    </div>
+  </section>
+  
+  <!-- Badge Showcase -->
+  <div class="badge-showcase">
+    <h1>Badge Component Showcase</h1>
+    
+    <!-- Standalone Badges -->
+    <section class="use-case-item">
+      <h3>Standalone Badges</h3>
+      <div class="use-case-content">
+        <ui-badge [value]="5"></ui-badge>
+        <ui-badge [value]="9" color="danger"></ui-badge>
+        <ui-badge [value]="3" color="success" variant="soft"></ui-badge>
+        <ui-badge [value]="7" color="warning" variant="outline"></ui-badge>
+        <ui-badge [value]="12" size="lg"></ui-badge>
+        <ui-badge icon="notifications" [value]="4"></ui-badge>
+      </div>
+    </section>
+    
+    <!-- Badges on Buttons -->
+    <section class="use-case-item">
+      <h3>Badges on Buttons</h3>
+      <div class="use-case-content">
+        <div class="badge-wrapper">
+          <button [uiBadge]="8" color="danger">Inbox</button>
+        </div>
+        <div class="badge-wrapper">
+          <button [uiBadge]="3" color="success" variant="soft">Messages</button>
+        </div>
+        <div class="badge-wrapper">
+          <button [uiBadge]="12" color="warning" variant="outline">Notifications</button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Badges on Icons -->
+    <section class="use-case-item">
+      <h3>Badges on Icons</h3>
+      <div class="use-case-content">
+        <div class="badge-wrapper">
+          <i class="ui-icon-bell" [uiBadge]="3" [overlap]="true"></i>
+        </div>
+        <div class="badge-wrapper">
+          <i class="ui-icon-email" [uiBadge]="5" color="danger" [overlap]="true"></i>
+        </div>
+        <div class="badge-wrapper">
+          <i class="ui-icon-favorite" [uiBadge]="12" color="success" variant="soft" [overlap]="true"></i>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Overlapping Badges -->
+    <section class="use-case-item">
+      <h3>Overlapping Badges</h3>
+      <div class="use-case-content">
+        <div class="badge-wrapper">
+          <button [uiBadge]="5" [overlap]="true">Button</button>
+        </div>
+        <div class="badge-wrapper">
+          <button [uiBadge]="9" color="danger" [overlap]="true" [position]="'top-left'">Top Left</button>
+        </div>
+        <div class="badge-wrapper">
+          <button [uiBadge]="3" color="success" [overlap]="true" [position]="'bottom-right'">Bottom Right</button>
+        </div>
+        <div class="badge-wrapper">
+          <button [uiBadge]="7" color="warning" [overlap]="true" [position]="'bottom-left'">Bottom Left</button>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
+
 
 <router-outlet></router-outlet>

@@ -1,1 +1,54 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  --ui-color-primary: #1e88e5;
+  --ui-on-color-primary: #ffffff;
+  --ui-color-secondary: #6c757d;
+  --ui-on-color-secondary: #ffffff;
+  --ui-color-danger: #e53935;
+  --ui-on-color-danger: #ffffff;
+  --ui-color-success: #43a047;
+  --ui-on-color-success: #ffffff;
+  --ui-color-warning: #fb8c00;
+  --ui-on-color-warning: #ffffff;
+  --ui-color-primary-rgb: 30, 136, 229;
+  --ui-color-secondary-rgb: 108, 117, 125;
+  --ui-color-danger-rgb: 229, 57, 53;
+  --ui-color-success-rgb: 67, 160, 71;
+  --ui-color-warning-rgb: 251, 140, 0;
+  --ui-radius: 9999px;
+}
+
+[data-theme="dark"] {
+  --ui-color-primary: #90caf9;
+  --ui-on-color-primary: #000000;
+  --ui-color-secondary: #90a4ae;
+  --ui-on-color-secondary: #000000;
+  --ui-color-danger: #ef9a9a;
+  --ui-on-color-danger: #000000;
+  --ui-color-success: #a5d6a7;
+  --ui-on-color-success: #000000;
+  --ui-color-warning: #ffcc80;
+  --ui-on-color-warning: #000000;
+}
+
+.ui-icon {
+  font-style: normal;
+  display: inline-block;
+}
+
+.ui-icon-bell:before {
+  content: "🔔";
+}
+
+.ui-icon-email:before {
+  content: "✉️";
+}
+
+.ui-icon-favorite:before {
+  content: "❤️";
+}
+
+.ui-icon-notifications:before {
+  content: "🔔";
+}

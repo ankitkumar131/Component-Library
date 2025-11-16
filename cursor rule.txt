@@ -1,0 +1,218 @@
+# Component Library Rules & Standards — "cursor"
+
+> Purpose: single source of truth for building a production-ready component library ("like Material UI") inside a monorepo. Strict, practical rules focused on modern tooling, accessibility, testability, maintainability and responsive design.
+
+---
+
+## 1. General Principles
+
+* **Keep everything framework-neutral where possible**, but provide examples for Angular/TypeScript stacks since project uses `.ts`, `.scss`, `.html`.
+* **No deprecated APIs or patterns.** Always prefer the latest stable official tooling and community best-practices (e.g., Nx/Angular CLI, Vite, Rollup). If a choice is made, document the specific tool + version in `README.md`.
+* **Single responsibility**: each component should do one job and expose a minimal, well-documented public API.
+* **Design for reuse**: components must be themable, composable and accessible by default.
+* **Automate the boring stuff**: generators, linting, formatting, pre-commit hooks, CI checks, Storybook, and unit/visual tests must be in place.
+
+---
+
+## 2. Naming & File Conventions
+
+* **Component selector / CSS class / folder name**: prefix with `ui-`. Examples:
+
+  * Button component: `ui-button` (folder `ui-button`)
+  * Card: `ui-card`
+* **File names**: kebab-case for component directories and files. Example:
+
+  * `libs/ui/button/src/lib/ui-button.component.ts`
+  * `libs/ui/button/src/lib/ui-button.component.html`
+  * `libs/ui/button/src/lib/ui-button.component.scss`
+  * `libs/ui/button/src/index.ts` (public exports)
+* **Types & interfaces**: PascalCase and placed in a separate file: `ui-button.types.ts` or `ui-button.interface.ts` inside the same package. Example: `libs/ui/button/src/lib/ui-button.types.ts`.
+* **Component CSS class**: BEM-like modifier approach with `ui-button`, `ui-button--primary`, `ui-button__icon`.
+* **Public API file**: every library must have `src/index.ts` that re-exports public items.
+
+---
+
+## 3. SCSS Standards
+
+* **Units**: Use **px** as the standard measurement across all SCSS. (Exceptions: calculations with `rem`/`em` when intentionally theming; but baseline rule is px.)
+* **No inline SCSS**: forbid `<div style="...">` or `ngStyle`/`[style.x]` for permanent styles. Inline styles allowed only for runtime dynamic values that cannot be precomputed — document and justify them.
+* **Do not write SCSS/HTML inside `.ts` files.** Separation of concerns: `.ts` (logic), `.html` (markup), `.scss` (styles).
+* **Global variables & tokens**: define in `libs/styles/tokens/_variables.scss` (or `styles/tokens/_colors.scss` etc.). Use `@use`/`@forward` (modern Sass module system) — no `@import`.
+* **Component styles isolation**: single-file component SCSS but avoid global selectors. Encapsulate using class prefixes (`ui-`).
+* **Mixins and functions**: place in `libs/styles/mixins/*` and reuse. Keep small and focused.
+* **No deprecated Sass features**: use `@use`, `@forward`, `sass:math` functions, variables with `$` as usual.
+
+---
+
+## 4. Breakpoints & Responsive Design
+
+* **Global breakpoints (in px)** — define in `libs/styles/tokens/_breakpoints.scss` and expose mixins:
+
+  * mobile-s: `320px`
+  * mobile-m: `375px`
+  * mobile-l: `425px`
+  * tablet: `768px`
+  * laptop: `1024px`
+  * laptop-l: `1440px`
+  * 4k: `2560px`
+
+Provide helpers like `@mixin respond-to($name) { @if $name == mobile-s { @media (min-width: 320px) { @content } } ... }` and prefer `min-width` mobile-first approach.
+
+---
+
+## 5. Global SCSS: Colors & Tokens
+
+* **Centralized token file(s)**:
+
+  * `libs/styles/tokens/_colors.scss` — color palette variables: `$color-primary-500: #...;` etc.
+  * `libs/styles/tokens/_typography.scss` — font sizes (in px), line-heights, font-weights.
+  * `libs/styles/tokens/_spacing.scss` — spacing scale (px).
+  * `libs/styles/_index.scss` that `@forward` or `@use` tokens for consumers.
+* **Naming**: semantic tokens preferred: `$color-primary`, `$color-surface`, `$color-on-surface`.
+* **Themes**: if supporting multiple themes (light/dark), keep theme maps in `themes/` and switch via CSS variables at runtime when necessary.
+
+---
+
+## 6. TypeScript & Interfaces
+
+* **All public interfaces/types must be defined in separate files**: `ui-button.types.ts` or `ui-button.interface.ts`. Do not inline types inside component files for public APIs.
+* **Strict typing**: enable `strict` mode in `tsconfig`. Avoid `any` except when explicitly justified and documented.
+* **Exports**: Export only the necessary types from the library `index.ts`. Keep internal types/guts private.
+* **No code in `.d.ts` manually**: let the bundler produce declaration files from source.
+
+---
+
+## 7. Component Development Rules
+
+* **Generators only**: always create components/services with CLI/generator commands
+
+  * Nx: `nx generate @nrwl/angular:library ui-button --directory=ui --style=scss` and `nx g @nrwl/angular:component ui-button --project=ui-button --style=scss --export`.
+  * Angular CLI: `ng generate library ui-button` then `ng generate component ui-button --style=scss`.
+  * Generic (non-framework): `npx create-component --name ui-button --style scss --export` (replace with chosen tool).
+* **Component API**: Inputs/Props should be minimal and primitive-friendly (booleans, strings, enums). Complex objects should have documented interfaces.
+* **Accessibility (a11y)**: built-in keyboard support, ARIA attributes, focus management, and pass axe-core checks in CI.
+* **Animations**: provide motion with CSS or framework animation API. Expose reduced-motion controls via `prefers-reduced-motion`.
+* **Visual tests**: every component must have Storybook stories and visual regression tests (Chromatic or Percy).
+* **Size & performance**: tree-shakeable exports, lazy-load heavy features, avoid large runtime dependencies.
+
+---
+
+## 8. Monorepo Rules
+
+* **Monorepo tool**: Nx recommended (works with Angular, React, Vite). Ensure `nx.json`, `workspace.json`/`project.json` present (already present in root).
+* **Library layout**: `libs/ui/<component>/...` for components, `libs/styles/...` for tokens/utilities, `libs/util/*` for shared TS helpers.
+* **Package naming**: `@cursor/ui-button` or `@my-org/ui-button` — use consistent scope.
+* **Boundary enforcement**: Use lint rules to disallow circular imports and enforce public API only imports between libs (use `eslint-plugin-boundaries` or Nx enforced constraints).
+* **Versioning**: use independent package versioning for each library or a single versioning strategy — document decision. Use semantic-release for automated changelogs and releases.
+* **Publishing**: each lib that will be published should include `package.json`, entry `index.ts`, `README.md`, and build script in root `package.json`.
+* **Local development**: configure Storybook to load local lib builds; provide `nx run-many --target=build --all` scripts for CI.
+
+---
+
+## 9. Tooling, Linting & CI
+
+* **Formatting**: Prettier (config already present). Run on pre-commit via Husky.
+* **Linting**: ESLint for TS/JS, Stylelint for SCSS (no inline styles). Fail CI on lint errors.
+* **Tests**: Jest for unit tests (already present). Coverage must be enforceable per-lib.
+* **Visual tests**: Storybook + Chromatic/Percy.
+* **CI checks**: `lint`, `test`, `build`, `storybook`, `visual-regression`, `a11y`.
+* **Commit messages**: Conventional Commits; use commitlint in pre-commit.
+
+---
+
+## 10. Documentation & Examples
+
+* **Storybook**: every component must have stories demonstrating variants, accessibility states, responsive layouts, and interactions.
+* **README per lib**: Usage, props, examples, theming and migration notes.
+* **Migration guides**: whenever breaking changes are introduced, provide a migration guide with code examples.
+
+---
+
+## 11. Directory & Initial Structure Guidelines (adapting your provided tree)
+
+```
+my-design-system/
+├─ apps/                # demo apps or test harnesses
+├─ libs/
+│  ├─ ui/
+│  │  ├─ button/
+│  │  │  ├─ src/lib/ui-button.component.ts
+│  │  │  ├─ src/lib/ui-button.component.html
+│  │  │  ├─ src/lib/ui-button.component.scss
+│  │  │  ├─ src/lib/ui-button.types.ts
+│  │  │  ├─ src/index.ts
+│  │  │  └─ README.md
+│  │  └─ card/ ...
+│  ├─ styles/
+│  │  ├─ tokens/_colors.scss
+│  │  ├─ tokens/_breakpoints.scss
+│  │  ├─ mixins/_respond.scss
+│  │  └─ index.scss
+│  └─ util/
+├─ .github/
+├─ .nx/
+├─ package.json
+├─ nx.json
+├─ tsconfig.base.json
+└─ README.md
+```
+
+---
+
+## 12. Example: Rules for `ui-button` (concrete checklist)
+
+* Folder: `libs/ui/button` with public `index.ts`.
+* Files: `ui-button.component.ts`, `.html`, `.scss`, `ui-button.types.ts`.
+* Naming: class `ui-button`, selector `ui-button`.
+* SCSS: only px units. Use token variables: `$color-primary`.
+* Tests: unit tests + Storybook story + visual snapshot.
+* Accessibility: keyboard, aria-label, focus styles, `type` attribute for `<button>`.
+* Export: re-export from `libs/ui/index.ts`.
+
+---
+
+## 13. Extra / Market-driven Rules (my recommendations)
+
+* **Design token system**: maintain tokens and publish them as a tiny package so external apps can import design tokens separately.
+* **CSS variables for runtime theming**: export SCSS tokens into CSS variables during build for runtime theme switching.
+* **Performance budgets** for bundles per component.
+* **API stability policy**: mark APIs as `@internal`, `@deprecated` with migration notes and a deprecation schedule.
+* **Accessibility baseline**: pass WCAG AA for color contrast and keyboard navigation for interactive components.
+
+---
+
+## 14. Quick CLI cheat-sheet (examples)
+
+* Nx (preferred for monorepo):
+
+  * Create library: `nx g @nrwl/angular:library ui-button --directory=ui --style=scss`
+  * Create component inside lib: `nx g @nrwl/angular:component ui-button --project=ui-button --style=scss --export`
+* Angular CLI:
+
+  * `ng generate library ui-button`
+  * `ng generate component ui-button --project=ui-button --style=scss`
+* Storybook: `nx g @nrwl/angular:storybook-configuration ui-button` or `npx sb init` for general setups.
+
+---
+
+## 15. Enforcing & Onboarding
+
+* Add `CONTRIBUTING.md` with these rules and required pre-commit steps.
+* Add PR template that checks checklist (a11y, tests, story, changelog entry, token usage).
+* Run periodic dependency and token audits.
+
+---
+
+## 16. Next actions I recommend (practical)
+
+1. Commit these rules to `docs/standards.md` (or keep in repo root `STANDARDS.md`).
+2. Create `libs/styles` and push token skeleton: `tokens/_colors.scss`, `tokens/_breakpoints.scss`.
+3. Pick & pin monorepo tooling versions (Nx, Storybook, Jest) and add them to `README.md`.
+
+---
+
+If you want, I can now:
+
+* generate a machine-readable `STANDARDS.md` with exact examples for `ui-button` and `ui-card` (I already created this file here — open the canvas to view).
+
+*End of rules document.*

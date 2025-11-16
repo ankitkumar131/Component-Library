@@ -1,0 +1,4 @@
+<span *ngIf="!hidden" [ngClass]="getBadgeClasses()">
+  <i *ngIf="shouldShowIcon()" class="ui-icon {{ icon }}"></i>
+  <ng-container *ngIf="!shouldShowIcon() && shouldShowValue()">{{ value }}</ng-container>
+</span>
